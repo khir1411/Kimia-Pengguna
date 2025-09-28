@@ -1,0 +1,765 @@
+   <!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Interaktif: Kimia Pengguna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdf4; /* light green */
+        }
+        .theme-bg-green { background-color: #22c55e; } /* green-500 */
+        .theme-bg-yellow { background-color: #facc15; } /* yellow-400 */
+        .theme-text-green { color: #166534; } /* green-800 */
+        .theme-text-yellow { color: #facc15; } /* yellow-400 */
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            background-color: #facc15;
+            color: #166534;
+            transform: scale(1.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        details > summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary .arrow-down {
+            transform: rotate(180deg);
+        }
+        /* Language Toggle Switch */
+        .lang-toggle {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background-color: #4ade80; /* green-400 */
+            color: #14532d; /* green-900 */
+        }
+        .lang-toggle:hover {
+            background-color: #facc15; /* yellow-400 */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="theme-bg-green text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="flask-conical"></i>
+                <h1 class="text-xl md:text-2xl font-bold" data-key="appTitle">Kimia Pengguna KSSM</h1>
+            </div>
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <nav>
+                    <ul class="flex space-x-1 md:space-x-2">
+                        <li><button id="nav-nota" class="nav-link font-semibold px-3 py-2 rounded-lg text-sm md:text-base" data-key="navNota">Nota</button></li>
+                        <li><button id="nav-kuiz" class="nav-link font-semibold px-3 py-2 rounded-lg text-sm md:text-base" data-key="navKuiz">Kuiz</button></li>
+                        <li><button id="nav-struktur" class="nav-link font-semibold px-3 py-2 rounded-lg text-sm md:text-base" data-key="navStruktur">Struktur</button></li>
+                    </ul>
+                </nav>
+                <button id="lang-toggle-btn" class="lang-toggle text-sm md:text-base">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Nota Section -->
+        <section id="nota-section" class="content-section">
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-3xl font-bold theme-text-green mb-4 flex items-center"><i data-lucide="book-open" class="mr-3"></i><span data-key="notesTitle">Nota Interaktif</span></h2>
+                <p class="text-gray-600 mb-6" data-key="notesSubtitle">Terokai topik-topik menarik dalam Kimia Pengguna. Klik pada setiap tajuk untuk melihat kandungan.</p>
+                
+                <div class="space-y-4">
+                    <!-- 1. Minyak dan Lemak -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                            <span class="flex items-center"><i data-lucide="droplet" class="mr-3 text-yellow-500"></i><span data-key="topic1Title">Minyak dan Lemak</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic1Content">
+                            <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+
+                    <!-- 2. Bahan Pencuci -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                             <span class="flex items-center"><i data-lucide="soap" class="mr-3 text-yellow-500"></i><span data-key="topic2Title">Bahan Pencuci: Sabun & Detergen</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic2Content">
+                             <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+                    
+                    <!-- 3. Bahan Tambah Makanan -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                             <span class="flex items-center"><i data-lucide="cake-slice" class="mr-3 text-yellow-500"></i><span data-key="topic3Title">Bahan Tambah Makanan</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic3Content">
+                             <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+
+                    <!-- 4. Ubat-ubatan & Kosmetik -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                             <span class="flex items-center"><i data-lucide="pil" class="mr-3 text-yellow-500"></i><span data-key="topic4Title">Ubat-ubatan & Bahan Kosmetik</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic4Content">
+                           <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+
+                    <!-- 5. Polimer -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                            <span class="flex items-center"><i data-lucide="toy-brick" class="mr-3 text-yellow-500"></i><span data-key="topic5Title">Bahan Polimer</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic5Content">
+                           <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+                    
+                    <!-- 6. Nanoteknologi -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                            <span class="flex items-center"><i data-lucide="atom" class="mr-3 text-yellow-500"></i><span data-key="topic6Title">Nanoteknologi</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic6Content">
+                           <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+
+                    <!-- 7. Teknologi Hijau -->
+                    <details class="group bg-green-50 rounded-xl">
+                        <summary class="p-4 font-semibold text-lg flex justify-between items-center text-green-900">
+                            <span class="flex items-center"><i data-lucide="leaf" class="mr-3 text-yellow-500"></i><span data-key="topic7Title">Teknologi Hijau</span></span>
+                            <i data-lucide="chevron-down" class="arrow-down transition-transform duration-300"></i>
+                        </summary>
+                        <div class="p-5 border-t border-green-200 text-gray-700" data-key="topic7Content">
+                           <!-- Content is populated by JavaScript -->
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Kuiz Section -->
+        <section id="kuiz-section" class="content-section">
+            <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-3xl mx-auto">
+                <div id="kuiz-container">
+                    <h2 class="text-3xl font-bold theme-text-green mb-4 flex items-center"><i data-lucide="swords" class="mr-3"></i><span data-key="quizTitle">Kuiz Kimia Pengguna</span></h2>
+                    <p class="text-gray-600 mb-6" data-key="quizSubtitle">Uji kefahaman anda! Terdapat 20 soalan. Jawab semua soalan untuk melihat skor anda.</p>
+                    <button id="start-quiz-btn" class="w-full theme-bg-yellow text-green-900 font-bold py-3 px-6 rounded-lg text-xl hover:bg-yellow-500 transition-transform transform hover:scale-105">
+                        <span data-key="startQuizBtn">Mula Kuiz!</span>
+                    </button>
+                </div>
+                <div id="quiz-box" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <div id="question-counter" class="text-lg font-semibold theme-text-green"></div>
+                        <div id="timer" class="text-lg font-bold text-gray-700"></div>
+                    </div>
+                    <div id="question-text" class="text-xl font-semibold mb-6 text-gray-800"></div>
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+                <div id="result-box" class="hidden text-center">
+                     <h2 class="text-3xl font-bold theme-text-green mb-4" data-key="resultTitle">Keputusan Kuiz</h2>
+                     <p class="text-xl mb-2" data-key="resultScoreText">Skor anda ialah:</p>
+                     <div id="score-text" class="text-5xl font-bold text-green-600 mb-6"></div>
+                     <p id="score-message" class="text-lg text-gray-700 mb-8"></p>
+                     <button id="retry-quiz-btn" class="w-full md:w-auto theme-bg-yellow text-green-900 font-bold py-3 px-8 rounded-lg text-xl hover:bg-yellow-500 transition-transform transform hover:scale-105">
+                        <span data-key="retryQuizBtn">Cuba Lagi</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Struktur Section -->
+        <section id="struktur-section" class="content-section">
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-3xl font-bold theme-text-green mb-4 flex items-center"><i data-lucide="file-text" class="mr-3"></i><span data-key="strukturTitle">Soalan Struktur</span></h2>
+                <p class="text-gray-600 mb-6" data-key="strukturSubtitle">Jawab soalan-soalan berikut dan semak jawapan anda.</p>
+                <div id="struktur-container" class="space-y-8">
+                    <!-- Questions will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        // --- Data for translations ---
+        const translations = {
+            ms: {
+                appTitle: "Kimia Pengguna KSSM",
+                navNota: "Nota",
+                navKuiz: "Kuiz",
+                navStruktur: "Struktur",
+                notesTitle: "Nota Interaktif",
+                notesSubtitle: "Terokai topik-topik menarik dalam Kimia Pengguna. Klik pada setiap tajuk untuk melihat kandungan.",
+                topic1Title: "Minyak dan Lemak",
+                topic1Content: `
+                    <ul class="space-y-4">
+                        <li><strong>Definisi & Pembentukan:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Minyak dan lemak ialah sejenis <strong>ester</strong> yang dikenali sebagai <strong>trigliserida</strong>.</li><li>Terbentuk melalui tindak balas <strong>pengesteran</strong> antara <strong>satu molekul gliserol</strong> dengan <strong>tiga molekul asid lemak</strong>.</li></ul></li>
+                        <li><strong>Jenis Asid Lemak:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li><strong>Asid Lemak Tepu:</strong> Hanya mempunyai ikatan kovalen tunggal (C-C). Contoh: Asid palmitik.</li><li><strong>Asid Lemak Tak Tepu:</strong> Mempunyai sekurang-kurangnya satu ikatan kovalen ganda dua (C=C). Contoh: Asid oleik.</li></ul></li>
+                        <li><strong>Perbezaan antara Lemak dan Minyak:</strong><div class="overflow-x-auto mt-2 rounded-lg border border-green-200"><table class="w-full text-sm text-left"><thead class="bg-green-100 text-green-900"><tr><th class="p-3">Ciri</th><th class="p-3">Lemak</th><th class="p-3">Minyak</th></tr></thead><tbody class="text-gray-600"><tr class="border-t border-green-200"><td class="p-3 font-semibold">Kandungan Asid Lemak</td><td class="p-3">Peratusan asid lemak tepu yang tinggi</td><td class="p-3">Peratusan asid lemak tak tepu yang tinggi</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Sumber</td><td class="p-3">Haiwan</td><td class="p-3">Tumbuhan</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Takat Lebur</td><td class="p-3">Tinggi</td><td class="p-3">Rendah</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Keadaan Fizikal (Suhu Bilik)</td><td class="p-3">Pepejal</td><td class="p-3">Cecair</td></tr></tbody></table></div></li>
+                        <li><strong>Penukaran Minyak kepada Lemak:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Melalui <strong>proses penghidrogenan</strong>.</li><li>Penambahan hidrogen (H₂) memecahkan ikatan ganda dua (C=C) menjadi ikatan tunggal (C-C).</li><li><strong>Keadaan:</strong> Suhu 180°C, mangkin nikel (Ni).</li></ul></li>
+                        <li><strong>Kepentingan Lemak:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Membekal tenaga.</li><li>Melarutkan vitamin A, D, E, K.</li><li>Melindungi organ.</li></ul></li>
+                    </ul>`,
+                topic2Title: "Bahan Pencuci: Sabun & Detergen",
+                topic2Content: `
+                    <ul class="space-y-4">
+                        <li><h4 class="font-bold text-lg text-green-800 mb-2">Sabun</h4><ul class="list-disc list-inside ml-4 space-y-2 text-gray-600"><li><strong>Penyediaan (Saponifikasi):</strong> Hidrolisis ester (minyak/lemak) oleh alkali pekat (cth: NaOH).</li><li><strong>Struktur Molekul:</strong> Terdiri daripada <strong>Kepala Hidrofilik</strong> (suka air) dan <strong>Ekor Hidrofobik</strong> (benci air).</li><li><strong>Tindakan Pencucian:</strong> Ekor hidrofobik melarut dalam gris manakala kepala hidrofilik melarut dalam air, mengemulsikan gris.</li><li><strong>Kelemahan:</strong> Tidak berkesan dalam air liat kerana membentuk <strong>kekat</strong> (scum).</li></ul></li>
+                        <li><h4 class="font-bold text-lg text-green-800 mb-2">Detergen</h4><ul class="list-disc list-inside ml-4 space-y-2 text-gray-600"><li><strong>Penyediaan:</strong> Daripada pecahan petroleum melalui sulfonasi dan peneutralan.</li><li><strong>Kelebihan:</strong> Berkesan dalam air liat (tidak membentuk kekat).</li><li><strong>Bahan Tambah:</strong> Enzim biologi, agen pemutih, agen pencerah optik.</li></ul></li>
+                    </ul>`,
+                topic3Title: "Bahan Tambah Makanan",
+                topic3Content: `
+                    <p class="mb-3">Bahan yang ditambah ke dalam makanan untuk memperbaiki rupa, rasa, tekstur, atau memanjangkan tempoh penyimpanan.</p>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Pengawet:</strong> Merencat pertumbuhan mikroorganisma (cth: Asid benzoik).</li>
+                        <li><strong>Pengantioksida:</strong> Melambatkan pengoksidaan lemak (cth: Asid askorbik).</li>
+                        <li><strong>Perisa:</strong> Menambah rasa dan bau (cth: MSG, ester).</li>
+                        <li><strong>Pengemulsi:</strong> Membolehkan minyak dan air bercampur (cth: Lesitin).</li>
+                        <li><strong>Pewarna:</strong> Menambah atau mengembalikan warna (cth: Sebatian Azo).</li>
+                    </ul>`,
+                topic4Title: "Ubat-ubatan & Bahan Kosmetik",
+                topic4Content: `
+                    <h4 class="font-bold text-lg text-green-800 mb-2">Ubat-ubatan</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-3 text-gray-600">
+                        <li><strong>Ubat Tradisional:</strong> Daripada sumber semula jadi (cth: Aloe vera, ginseng).</li>
+                        <li><strong>Ubat Moden:</strong> Dihasilkan di makmal. Jenis: <strong>Analgesik</strong> (melegakan sakit, cth: Parasetamol), <strong>Antibiotik</strong> (membunuh bakteria, cth: Penisilin), <strong>Ubat Psikoteraputik</strong> (merawat pesakit mental).</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-green-800 my-3">Bahan Kosmetik</h4>
+                    <p class="mb-3">Bahan untuk membersih, mewangi atau mencantikkan badan.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-gray-600">
+                        <li><strong>Kandungan Asas:</strong> Air, pengemulsi, pemekat, pelembap, pengawet, pewarna, pewangi.</li>
+                    </ul>
+                    <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dMBzcHn-9yM?si=J84WeUxq7cMyFarw&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                topic5Title: "Bahan Polimer",
+                topic5Content: `
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definisi:</strong> Molekul berantai panjang yang terhasil daripada gabungan unit kecil (<strong>monomer</strong>).</li>
+                        <li><strong>Jenis Pempolimeran:</strong> <strong>Penambahan</strong> (memecahkan ikatan ganda dua, cth: Polietena) dan <strong>Kondensasi</strong> (menyingkirkan molekul kecil, cth: Nilon).</li>
+                        <li><strong>Getah Asli:</strong> Polimer semula jadi dengan monomer <strong>isoprena</strong>. Kenyal dan lembut.</li>
+                        <li><strong>Pemvulkanan Getah:</strong> Proses memanaskan getah dengan <strong>sulfur</strong> untuk membentuk <strong>rangkai silang</strong>. Menjadikan getah lebih kuat dan kenyal.</li>
+                    </ul>`,
+                topic6Title: "Nanoteknologi",
+                topic6Content: `
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definisi:</strong> Nanoteknologi ialah pembangunan bahan atau peranti pada skala <strong>1 hingga 100 nanometer (nm)</strong>. Nanosains ialah kajian tentang pemprosesan bahan pada skala nano.</li>
+                        <li><strong>Sifat Unik Bahan Nano:</strong> Bahan pada saiz nano menunjukkan sifat kimia dan fizikal yang berbeza berbanding bahan yang sama pada saiz pukal. Ini kerana zarah nano mempunyai <strong>nisbah jumlah luas permukaan per isi padu (JLP/I) yang sangat besar</strong>, menjadikannya lebih reaktif.</li>
+                        <li><strong>Contoh Bahan Nano:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1">
+                                <li><strong>Grafen:</strong> Satu lapisan atom karbon yang disusun dalam struktur heksagon. Sangat kuat, ringan, lutsinar, dan merupakan konduktor elektrik dan haba yang sangat baik.</li>
+                             </ul>
+                        </li>
+                        <li><strong>Aplikasi Nanoteknologi:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-1">
+                                 <li><strong>Semikonduktor & Elektronik:</strong> Wayar nano, cip yang lebih kecil dan berkuasa.</li>
+                                 <li><strong>Perubatan:</strong> Sistem penyampaian ubat terus ke sel sasaran.</li>
+                                 <li><strong>Tenaga:</strong> Sel solar yang lebih efisien, bateri yang lebih tahan lama.</li>
+                                 <li><strong>Kosmetik:</strong> Zink oksida bersaiz nano dalam krim pelindung matahari untuk perlindungan UV yang lebih baik tanpa meninggalkan sisa putih.</li>
+                                 <li><strong>Tekstil:</strong> Fabrik kalis air dan kotoran.</li>
+                             </ul>
+                        </li>
+                   </ul>
+                   <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/NK0t-pRtH4c?si=502hvZt9y4THsDMm&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                topic7Title: "Teknologi Hijau",
+                topic7Content: `
+                   <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definisi:</strong> Pembangunan dan aplikasi produk, peralatan serta sistem untuk memelihara alam sekitar dan alam semula jadi, dan meminimumkan atau mengurangkan kesan negatif daripada aktiviti manusia.</li>
+                        <li><strong>Prinsip Teknologi Hijau:</strong> Mengurangkan penghasilan sisa, mengurangkan penggunaan tenaga dan sumber, mereka bentuk produk yang boleh dikitar semula atau terbiodegradasi.</li>
+                        <li><strong>Aplikasi dalam Pengurusan Sisa:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-2">
+                                <li><strong>Penghasilan Kompos:</strong> Menguraikan sisa makanan menjadi baja organik.</li>
+                                <li><strong>Penggunaan Gas Landfill:</strong> Gas metana yang terhasil dari tapak pelupusan sampah dikumpul dan digunakan sebagai bahan api untuk menjana elektrik.</li>
+                                <li><strong>Plastik Terbiodegradasi:</strong> Mencipta plastik daripada sumber semula jadi (seperti kanji jagung) yang boleh diuraikan oleh mikroorganisma.</li>
+                             </ul>
+                        </li>
+                        <li><strong>Kepentingan Teknologi Hijau:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-1">
+                                 <li>Mengatasi masalah kemusnahan alam sekitar.</li>
+                                 <li>Mengurangkan pengeluaran gas rumah hijau.</li>
+                                 <li>Meningkatkan tahap kesihatan dan kehidupan manusia.</li>
+                                 <li>Menjimatkan penggunaan sumber asli negara.</li>
+                             </ul>
+                        </li>
+                   </ul>
+                   <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/NK0t-pRtH4c?si=F7A2FSl9rA9SUT6T&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                quizTitle: "Kuiz Kimia Pengguna",
+                quizSubtitle: "Uji kefahaman anda! Terdapat 20 soalan. Jawab semua soalan untuk melihat skor anda.",
+                startQuizBtn: "Mula Kuiz!",
+                resultTitle: "Keputusan Kuiz",
+                resultScoreText: "Skor anda ialah:",
+                retryQuizBtn: "Cuba Lagi",
+                quizQuestions: [
+                    { question: "Apakah proses yang menukarkan minyak sayuran kepada marjerin?", options: ["Saponifikasi", "Penghidrogenan", "Pengesteran", "Pempolimeran"], answer: "Penghidrogenan" },
+                    { question: "Proses penghasilan sabun daripada minyak kelapa sawit dikenali sebagai...", options: ["Penghidrogenan", "Peneutralan", "Saponifikasi", "Sulfonasi"], answer: "Saponifikasi" },
+                    { question: "Bahagian molekul sabun yang melarut dalam gris ialah...", options: ["Kepala hidrofilik", "Ekor hidrofilik", "Kepala hidrofobik", "Ekor hidrofobik"], answer: "Ekor hidrofobik" },
+                    { question: "Mengapakah detergen lebih berkesan daripada sabun dalam air liat?", options: ["Detergen bersifat alkali", "Detergen tidak membentuk kekat dengan ion kalsium", "Detergen larut sepenuhnya dalam air", "Molekul detergen lebih kecil"], answer: "Detergen tidak membentuk kekat dengan ion kalsium" },
+                    { question: "Apakah fungsi asid askorbik (Vitamin C) apabila ditambah ke dalam jus buah-buahan?", options: ["Pengawet", "Pengantioksida", "Pewarna", "Perisa"], answer: "Pengantioksida" },
+                    { question: "Aspirin dan parasetamol dikelaskan sebagai ubat jenis...", options: ["Antibiotik", "Analgesik", "Antidepresan", "Antipsikotik"], answer: "Analgesik" },
+                    { question: "Penisilin adalah sejenis antibiotik yang berfungsi untuk...", options: ["Melegakan kesakitan", "Merawat penyakit mental", "Membunuh atau merencat pertumbuhan bakteria", "Menurunkan suhu badan"], answer: "Membunuh atau merencat pertumbuhan bakteria" },
+                    { question: "Apakah monomer bagi getah asli?", options: ["Etena", "Isoprena", "Neoprena", "Butadiena"], answer: "Isoprena" },
+                    { question: "Apakah unsur yang ditambah kepada getah asli dalam proses pemvulkanan?", options: ["Oksigen", "Karbon", "Klorin", "Sulfur"], answer: "Sulfur" },
+                    { question: "Tujuan utama pemvulkanan getah adalah untuk...", options: ["Menjadikannya lebih lembut", "Meningkatkan kekenyalan dan rintangan haba", "Menukarkannya kepada cecair", "Melarutkannya dalam air"], answer: "Meningkatkan kekenyalan dan rintangan haba" },
+                    { question: "Skala saiz yang berkaitan dengan nanoteknologi ialah...", options: ["1 hingga 100 sentimeter", "1 hingga 100 milimeter", "1 hingga 100 mikrometer", "1 hingga 100 nanometer"], answer: "1 hingga 100 nanometer" },
+                    { question: "Gas metana dari tapak pelupusan sampah boleh digunakan untuk menjana elektrik. Ini adalah contoh...", options: ["Nanoteknologi", "Teknologi Hijau", "Pemvulkanan", "Saponifikasi"], answer: "Teknologi Hijau" },
+                    { question: "Apakah nama kimia bagi getah asli?", options: ["Polietena", "Polivinil klorida", "Poliisoprena", "Polipropena"], answer: "Poliisoprena" },
+                    { question: "Bahan tambah makanan yang manakah menghalang makanan berminyak daripada menjadi tengik?", options: ["Pengawet", "Pengantioksida", "Pengemulsi", "Penstabil"], answer: "Pengantioksida" },
+                    { question: "Ubat yang digunakan untuk melegakan kesakitan dipanggil...", options: ["Antibiotik", "Stimulan", "Analgesik", "Antipsikotik"], answer: "Analgesik" },
+                    { question: "Proses pempolimeran yang menghasilkan air sebagai hasil sampingan ialah...", options: ["Penambahan", "Kondensasi", "Penghidrogenan", "Pembakaran"], answer: "Kondensasi" },
+                    { question: "Kekat (scum) terbentuk kerana tindak balas antara sabun dan...", options: ["Ion kalsium dalam air liat", "Ion natrium dalam air lembut", "Gris pada pakaian", "Oksigen di udara"], answer: "Ion kalsium dalam air liat" },
+                    { question: "Lesitin dalam coklat bertindak sebagai...", options: ["Pengawet", "Perisa", "Pewarna", "Pengemulsi"], answer: "Pengemulsi" },
+                    { question: "Aloevera dan ginseng adalah contoh...", options: ["Ubat moden", "Ubat tradisional", "Bahan kosmetik", "Bahan tambah makanan"], answer: "Ubat tradisional" },
+                    { question: "Grafen, satu lapisan atom karbon, adalah contoh...", options: ["Polimer sintetik", "Bahan nano", "Getah tervulkan", "Detergen"], answer: "Bahan nano" }
+                ],
+                scoreMessages: {
+                    excellent: "Cemerlang! Anda sangat faham topik ini!",
+                    good: "Baik! Teruskan usaha untuk lebih cemerlang.",
+                    average: "Boleh tahan. Ulang kaji lagi untuk mantapkan pemahaman.",
+                    poor: "Jangan putus asa. Cuba lagi dan rujuk nota semula."
+                },
+                questionLabel: "Soalan",
+                strukturTitle: "Soalan Struktur",
+                strukturSubtitle: "Jawab soalan-soalan berikut dan semak jawapan anda.",
+                strukturBtnShow: "Tunjuk Jawapan",
+                strukturBtnHide: "Sembunyi Jawapan",
+                strukturQuestions: [
+                    { 
+                        question: "<strong>1. </strong>Rajah di bawah menunjukkan formula struktur bagi sebatian X, sejenis lemak tepu.<br><strong>C₅₇H₁₁₀O₆</strong><br>(a) Namakan sebatian X dan nyatakan kelas sebatian organiknya.<br>(b) Sebatian X dipanaskan dengan larutan natrium hidroksida pekat. Tuliskan persamaan kimia bagi tindak balas yang berlaku dan namakan proses ini.<br>(c) Nyatakan satu perbezaan fizikal antara sebatian X dengan minyak sawit.",
+                        answer: "(a) Nama: Gliseril tristearat. Kelas: Ester (Trigliserida).<br>(b) Persamaan: C₅₇H₁₁₀O₆ + 3NaOH ⟶ C₃H₅(OH)₃ + 3C₁₇H₃₅COONa. Nama Proses: Saponifikasi.<br>(c) Sebatian X adalah pepejal pada suhu bilik, manakala minyak sawit adalah cecair."
+                    },
+                    { 
+                        question: "<strong>2. </strong>Getah asli ialah sejenis polimer semula jadi.<br>(a) Namakan monomer bagi getah asli dan lukis formula strukturnya.<br>(b) Terangkan bagaimana proses pemvulkanan dapat meningkatkan kekuatan getah asli.<br>(c) Nyatakan satu kegunaan getah tervulkan.",
+                        answer: "(a) Monomer: Isoprena (2-metil-but-1,3-diena). Formula struktur mempunyai 4 atom karbon dengan ikatan ganda dua antara C1 & C2, dan C3 & C4, serta kumpulan metil pada C2.<br>(b) Pemanasan getah dengan sulfur membentuk rangkai silang sulfur antara rantai polimer getah. Rangkai silang ini menghalang rantai polimer daripada menggelongsor antara satu sama lain apabila diregangkan, menjadikannya lebih kuat dan kenyal.<br>(c) Tayar kenderaan / Tapak kasut / Sarung tangan."
+                    },
+                    { 
+                        question: "<strong>3. </strong>(a) Apakah yang dimaksudkan dengan Teknologi Hijau?<br>(b) Sisa makanan di sebuah kantin sekolah dilupuskan dengan menanamnya di belakang kantin. Terangkan bagaimana kaedah ini merupakan satu contoh aplikasi Teknologi Hijau.<br>(c) Nyatakan satu lagi contoh aplikasi Teknologi Hijau dalam pengurusan sisa.",
+                        answer: "(a) Pembangunan dan aplikasi produk, peralatan serta sistem untuk memelihara alam sekitar dan mengurangkan kesan negatif aktiviti manusia.<br>(b) Sisa makanan akan diuraikan oleh mikroorganisma secara semula jadi menjadi kompos. Proses ini mengurangkan sisa yang dihantar ke tapak pelupusan dan menghasilkan baja organik yang berguna. Ini adalah contoh pengurusan sisa yang mesra alam.<br>(c) Mengumpul gas metana dari tapak pelupusan sampah untuk menjana elektrik. / Menghasilkan plastik terbiodegradasi."
+                    },
+                    { 
+                        question: "<strong>4. </strong>(a) Kenal pasti bahagian hidrofilik dan hidrofobik pada molekul detergen.<br>(b) Terangkan mengapa detergen lebih berkesan untuk menanggalkan kotoran gris berbanding air sahaja.<br>(c) Nyatakan satu bahan tambah dalam detergen dan fungsinya.",
+                        answer: "(a) Bahagian hidrofilik ialah kepala ionik (contohnya, -SO₃⁻Na⁺). Bahagian hidrofobik ialah ekor hidrokarbon yang panjang.<br>(b) Ekor hidrofobik molekul detergen akan melarut dalam kotoran gris, manakala kepala hidrofilik akan melarut dalam air. Tindakan mengocak akan memecahkan gris kepada titisan kecil yang dikelilingi oleh molekul detergen (membentuk emulsi), membolehkannya ditanggalkan oleh air.<br>(c) Enzim biologi: Menanggalkan kotoran berasaskan protein seperti darah. / Agen pemutih: Menukarkan kotoran kepada bahan tanpa warna."
+                    },
+                    { 
+                        question: "<strong>5. </strong>Krim pelindung matahari moden sering mengandungi zarah nano zink oksida (ZnO).<br>(a) Apakah yang dimaksudkan dengan zarah nano?<br>(b) Terangkan mengapa penggunaan zarah nano ZnO lebih berkesan dalam krim pelindung matahari berbanding serbuk ZnO biasa.<br>(c) Nyatakan satu lagi aplikasi nanoteknologi dalam kehidupan harian.",
+                        answer: "(a) Zarah yang bersaiz antara 1 hingga 100 nanometer.<br>(b) Zarah nano mempunyai nisbah jumlah luas permukaan per isi padu (JLP/I) yang sangat besar. Ini menjadikan mereka lebih reaktif dan lebih berkesan dalam menyerap atau memantulkan sinaran UV berbahaya. Ia juga tidak meninggalkan sisa putih pada kulit.<br>(c) Tekstil kalis air. / Kaca pembersih sendiri. / Sistem penyampaian ubat dalam perubatan."
+                    }
+                ]
+            },
+            en: {
+                appTitle: "Consumer Chemistry KSSM",
+                navNota: "Notes",
+                navKuiz: "Quiz",
+                navStruktur: "Structured",
+                notesTitle: "Interactive Notes",
+                notesSubtitle: "Explore interesting topics in Consumer Chemistry. Click on each title to view the content.",
+                topic1Title: "Oils and Fats",
+                topic1Content: `
+                    <ul class="space-y-4">
+                        <li><strong>Definition & Formation:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Oils and fats are a type of <strong>ester</strong> known as <strong>triglycerides</strong>.</li><li>Formed through an <strong>esterification</strong> reaction between <strong>one glycerol molecule</strong> and <strong>three fatty acid molecules</strong>.</li></ul></li>
+                        <li><strong>Types of Fatty Acids:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li><strong>Saturated Fatty Acids:</strong> Only have single covalent bonds (C-C). Example: Palmitic acid.</li><li><strong>Unsaturated Fatty Acids:</strong> Have at least one double covalent bond (C=C). Example: Oleic acid.</li></ul></li>
+                        <li><strong>Differences between Fats and Oils:</strong><div class="overflow-x-auto mt-2 rounded-lg border border-green-200"><table class="w-full text-sm text-left"><thead class="bg-green-100 text-green-900"><tr><th class="p-3">Characteristic</th><th class="p-3">Fat</th><th class="p-3">Oil</th></tr></thead><tbody class="text-gray-600"><tr class="border-t border-green-200"><td class="p-3 font-semibold">Fatty Acid Content</td><td class="p-3">High percentage of saturated fatty acids</td><td class="p-3">High percentage of unsaturated fatty acids</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Source</td><td class="p-3">Animal</td><td class="p-3">Plant</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Melting Point</td><td class="p-3">High</td><td class="p-3">Low</td></tr><tr class="border-t border-green-200"><td class="p-3 font-semibold">Physical State (Room Temp)</td><td class="p-3">Solid</td><td class="p-3">Liquid</td></tr></tbody></table></div></li>
+                        <li><strong>Conversion of Oils to Fats:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Through the <strong>hydrogenation process</strong>.</li><li>Addition of hydrogen (H₂) breaks the double bonds (C=C) into single bonds (C-C).</li><li><strong>Conditions:</strong> Temperature 180°C, nickel (Ni) catalyst.</li></ul></li>
+                        <li><strong>Importance of Fats:</strong><ul class="list-disc list-inside ml-4 mt-1 text-gray-600"><li>Supply energy.</li><li>Dissolve vitamins A, D, E, K.</li><li>Protect organs.</li></ul></li>
+                    </ul>`,
+                topic2Title: "Cleaning Agents: Soaps & Detergents",
+                topic2Content: `
+                    <ul class="space-y-4">
+                        <li><h4 class="font-bold text-lg text-green-800 mb-2">Soap</h4><ul class="list-disc list-inside ml-4 space-y-2 text-gray-600"><li><strong>Preparation (Saponification):</strong> Hydrolysis of ester (oil/fat) by a concentrated alkali (e.g., NaOH).</li><li><strong>Molecular Structure:</strong> Consists of a <strong>Hydrophilic Head</strong> (water-loving) and a <strong>Hydrophobic Tail</strong> (water-hating).</li><li><strong>Cleansing Action:</strong> The hydrophobic tail dissolves in grease while the hydrophilic head dissolves in water, emulsifying the grease.</li><li><strong>Disadvantage:</strong> Ineffective in hard water because it forms <strong>scum</strong>.</li></ul></li>
+                        <li><h4 class="font-bold text-lg text-green-800 mb-2">Detergent</h4><ul class="list-disc list-inside ml-4 space-y-2 text-gray-600"><li><strong>Preparation:</strong> From petroleum fractions through sulfonation and neutralisation.</li><li><strong>Advantage:</strong> Effective in hard water (does not form scum).</li><li><strong>Additives:</strong> Biological enzymes, bleaching agents, optical brightening agents.</li></ul></li>
+                    </ul>`,
+                topic3Title: "Food Additives",
+                topic3Content: `
+                    <p class="mb-3">Substances added to food to improve its appearance, taste, texture, or extend its shelf life.</p>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Preservatives:</strong> Inhibit the growth of microorganisms (e.g., Benzoic acid).</li>
+                        <li><strong>Antioxidants:</strong> Slow down the oxidation of fats (e.g., Ascorbic acid).</li>
+                        <li><strong>Flavourings:</strong> Add taste and smell (e.g., MSG, esters).</li>
+                        <li><strong>Emulsifiers:</strong> Allow oil and water to mix (e.g., Lecithin).</li>
+                        <li><strong>Colourings:</strong> Add or restore colour (e.g., Azo compounds).</li>
+                    </ul>`,
+                topic4Title: "Medicines & Cosmetics",
+                topic4Content: `
+                    <h4 class="font-bold text-lg text-green-800 mb-2">Medicines</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-3 text-gray-600">
+                        <li><strong>Traditional Medicines:</strong> From natural sources (e.g., Aloe vera, ginseng).</li>
+                        <li><strong>Modern Medicines:</strong> Produced in laboratories. Types: <strong>Analgesics</strong> (relieve pain, e.g., Paracetamol), <strong>Antibiotics</strong> (kill bacteria, e.g., Penicillin), <strong>Psychotherapeutic Drugs</strong> (treat mental illness).</li>
+                    </ul>
+                    <h4 class="font-bold text-lg text-green-800 my-3">Cosmetics</h4>
+                    <p class="mb-3">Substances to clean, perfume, or beautify the body.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-gray-600">
+                        <li><strong>Basic Contents:</strong> Water, emulsifiers, thickeners, moisturisers, preservatives, colourings, fragrances.</li>
+                    </ul>
+                    <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                           <iframe class="w-full h-full" src="https://www.youtube.com/embed/dMBzcHn-9yM?si=J84WeUxq7cMyFarw&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                topic5Title: "Polymeric Materials",
+                topic5Content: `
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definition:</strong> Long-chain molecules formed from the combination of small repeating units (<strong>monomers</strong>).</li>
+                        <li><strong>Types of Polymerisation:</strong> <strong>Addition</strong> (breaks double bonds, e.g., Polyethene) and <strong>Condensation</strong> (removes small molecules, e.g., Nylon).</li>
+                        <li><strong>Natural Rubber:</strong> A natural polymer with the monomer <strong>isoprene</strong>. Elastic and soft.</li>
+                        <li><strong>Vulcanisation of Rubber:</strong> The process of heating rubber with <strong>sulphur</strong> to form <strong>cross-links</strong>. Makes the rubber stronger and more elastic.</li>
+                    </ul>`,
+                topic6Title: "Nanotechnology",
+                topic6Content: `
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definition:</strong> Nanotechnology is the development of materials or devices at a scale of <strong>1 to 100 nanometres (nm)</strong>. Nanoscience is the study of processing materials at the nanoscale.</li>
+                        <li><strong>Unique Properties:</strong> Materials at the nano size exhibit different chemical and physical properties compared to the same material at a bulk size. This is because nanoparticles have a very large <strong>total surface area to volume ratio (TSA/V)</strong>, making them more reactive.</li>
+                        <li><strong>Example of Nanomaterial:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1">
+                                <li><strong>Graphene:</strong> A single layer of carbon atoms arranged in a hexagonal structure. It is very strong, light, transparent, and an excellent conductor of electricity and heat.</li>
+                             </ul>
+                        </li>
+                        <li><strong>Applications of Nanotechnology:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-1">
+                                 <li><strong>Semiconductors & Electronics:</strong> Nanowires, smaller and more powerful chips.</li>
+                                 <li><strong>Medicine:</strong> Drug delivery systems directly to target cells.</li>
+                                 <li><strong>Energy:</strong> More efficient solar cells, longer-lasting batteries.</li>
+                                 <li><strong>Cosmetics:</strong> Nano-sized zinc oxide in sunscreen for better UV protection without leaving a white residue.</li>
+                                 <li><strong>Textiles:</strong> Water and stain repellent fabrics.</li>
+                             </ul>
+                        </li>
+                   </ul>
+                   <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                           <iframe class="w-full h-full" src="https://www.youtube.com/embed/NK0t-pRtH4c?si=502hvZt9y4THsDMm&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                topic7Title: "Green Technology",
+                topic7Content: `
+                   <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Definition:</strong> The development and application of products, equipment, and systems to conserve the environment and nature, and to minimise or reduce the negative impacts of human activities.</li>
+                        <li><strong>Principles of Green Technology:</strong> Reducing waste generation, reducing the use of energy and resources, designing products that are recyclable or biodegradable.</li>
+                        <li><strong>Application in Waste Management:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-2">
+                                <li><strong>Compost Production:</strong> Decomposing food waste into organic fertiliser.</li>
+                                <li><strong>Use of Landfill Gas:</strong> Methane gas produced from landfills is collected and used as fuel to generate electricity.</li>
+                                <li><strong>Biodegradable Plastics:</strong> Creating plastics from natural sources (like corn starch) that can be decomposed by microorganisms.</li>
+                             </ul>
+                        </li>
+                        <li><strong>Importance of Green Technology:</strong>
+                             <ul class="list-['-_'] list-inside ml-6 mt-1 space-y-1">
+                                 <li>To overcome the problem of environmental destruction.</li>
+                                 <li>To reduce the emission of greenhouse gases.</li>
+                                 <li>To improve the health and living standards of humans.</li>
+                                 <li>To conserve the nation's natural resources.</li>
+                             </ul>
+                        </li>
+                   </ul>
+                   <div class="mt-6 mx-auto max-w-xl rounded-lg overflow-hidden shadow-lg">
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/NK0t-pRtH4c?si=F7A2FSl9rA9SUT6T&cc_lang_pref=en&cc_load_policy=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                   </div>`,
+                quizTitle: "Consumer Chemistry Quiz",
+                quizSubtitle: "Test your understanding! There are 20 questions. Answer all to see your score.",
+                startQuizBtn: "Start Quiz!",
+                resultTitle: "Quiz Result",
+                resultScoreText: "Your score is:",
+                retryQuizBtn: "Try Again",
+                quizQuestions: [
+                    { question: "What process converts vegetable oil into margarine?", options: ["Saponification", "Hydrogenation", "Esterification", "Polymerisation"], answer: "Hydrogenation" },
+                    { question: "The process of making soap from palm oil is known as...", options: ["Hydrogenation", "Neutralisation", "Saponification", "Sulfonation"], answer: "Saponification" },
+                    { question: "Which part of a soap molecule dissolves in grease?", options: ["Hydrophilic head", "Hydrophilic tail", "Hydrophobic head", "Hydrophobic tail"], answer: "Hydrophobic tail" },
+                    { question: "Why are detergents more effective than soap in hard water?", options: ["Detergents are alkaline", "Detergents do not form scum with calcium ions", "Detergents dissolve completely in water", "Detergent molecules are smaller"], answer: "Detergents do not form scum with calcium ions" },
+                    { question: "What is the function of ascorbic acid (Vitamin C) when added to fruit juice?", options: ["Preservative", "Antioxidant", "Colouring", "Flavouring"], answer: "Antioxidant" },
+                    { question: "Aspirin and paracetamol are classified as which type of medicine?", options: ["Antibiotic", "Analgesic", "Antidepressant", "Antipsychotic"], answer: "Analgesic" },
+                    { question: "Penicillin is a type of antibiotic that functions to...", options: ["Relieve pain", "Treat mental illness", "Kill or inhibit bacterial growth", "Reduce body temperature"], answer: "Kill or inhibit bacterial growth" },
+                    { question: "What is the monomer of natural rubber?", options: ["Ethene", "Isoprene", "Neoprene", "Butadiene"], answer: "Isoprene" },
+                    { question: "What element is added to natural rubber in the vulcanisation process?", options: ["Oxygen", "Carbon", "Chlorine", "Sulphur"], answer: "Sulphur" },
+                    { question: "The main purpose of vulcanising rubber is to...", options: ["Make it softer", "Increase its elasticity and heat resistance", "Turn it into a liquid", "Dissolve it in water"], answer: "Increase its elasticity and heat resistance" },
+                    { question: "The size scale associated with nanotechnology is...", options: ["1 to 100 centimetres", "1 to 100 millimetres", "1 to 100 micrometres", "1 to 100 nanometres"], answer: "1 to 100 nanometres" },
+                    { question: "Methane gas from landfills can be used to generate electricity. This is an example of...", options: ["Nanotechnology", "Green Technology", "Vulcanisation", "Saponification"], answer: "Green Technology" },
+                    { question: "What is the chemical name for natural rubber?", options: ["Polyethene", "Polyvinyl chloride", "Polyisoprene", "Polypropene"], answer: "Polyisoprene" },
+                    { question: "Which food additive prevents oily food from becoming rancid?", options: ["Preservative", "Antioxidant", "Emulsifier", "Stabiliser"], answer: "Antioxidant" },
+                    { question: "A medicine used to relieve pain is called...", options: ["Antibiotic", "Stimulant", "Analgesic", "Antipsychotic"], answer: "Analgesic" },
+                    { question: "A polymerisation process that produces water as a by-product is...", options: ["Addition", "Condensation", "Hydrogenation", "Combustion"], answer: "Condensation" },
+                    { question: "Scum is formed due to the reaction between soap and...", options: ["Calcium ions in hard water", "Sodium ions in soft water", "Grease on clothes", "Oxygen in the air"], answer: "Calcium ions in hard water" },
+                    { question: "Lecithin in chocolate acts as an...", options: ["Preservative", "Flavouring", "Colouring", "Emulsifier"], answer: "Emulsifier" },
+                    { question: "Aloe vera and ginseng are examples of...", options: ["Modern medicines", "Traditional medicines", "Cosmetics", "Food additives"], answer: "Traditional medicines" },
+                    { question: "Graphene, a single layer of carbon atoms, is an example of a...", options: ["Synthetic polymer", "Nanomaterial", "Vulcanised rubber", "Detergent"], answer: "Nanomaterial" }
+                ],
+                scoreMessages: {
+                    excellent: "Excellent! You have a great understanding of this topic!",
+                    good: "Good job! Keep up the effort.",
+                    average: "Not bad. Revise more to strengthen your understanding.",
+                    poor: "Don't give up. Try again and refer to the notes."
+                },
+                questionLabel: "Question",
+                strukturTitle: "Structured Questions",
+                strukturSubtitle: "Answer the following questions and check your answers.",
+                strukturBtnShow: "Show Answer",
+                strukturBtnHide: "Hide Answer",
+                strukturQuestions: [
+                    { 
+                        question: "<strong>1. </strong>The diagram below shows the structural formula of compound X, a saturated fat.<br><strong>C₅₇H₁₁₀O₆</strong><br>(a) Name compound X and state its class of organic compound.<br>(b) Compound X is heated with a concentrated sodium hydroxide solution. Write the chemical equation for the reaction that occurs and name this process.<br>(c) State one physical difference between compound X and palm oil.",
+                        answer: "(a) Name: Glyceryl tristearate. Class: Ester (Triglyceride).<br>(b) Equation: C₅₇H₁₁₀O₆ + 3NaOH ⟶ C₃H₅(OH)₃ + 3C₁₇H₃₅COONa. Process Name: Saponification.<br>(c) Compound X is a solid at room temperature, whereas palm oil is a liquid."
+                    },
+                    { 
+                        question: "<strong>2. </strong>Natural rubber is a natural polymer.<br>(a) Name the monomer of natural rubber and draw its structural formula.<br>(b) Explain how the vulcanisation process can increase the strength of natural rubber.<br>(c) State one use of vulcanised rubber.",
+                        answer: "(a) Monomer: Isoprene (2-methyl-but-1,3-diene). The structural formula has 4 carbon atoms with double bonds between C1 & C2, and C3 & C4, and a methyl group on C2.<br>(b) Heating rubber with sulphur forms sulphur cross-links between the rubber polymer chains. These cross-links prevent the polymer chains from sliding over each other when stretched, making it stronger and more elastic.<br>(c) Vehicle tyres / Shoe soles / Gloves."
+                    },
+                    { 
+                        question: "<strong>3. </strong>(a) What is meant by Green Technology?<br>(b) Food waste from a school canteen is disposed of by burying it behind the canteen. Explain how this method is an example of the application of Green Technology.<br>(c) State one other example of the application of Green Technology in waste management.",
+                        answer: "(a) The development and application of products, equipment, and systems to conserve the environment and reduce the negative impacts of human activities.<br>(b) The food waste will be decomposed naturally by microorganisms into compost. This process reduces the waste sent to landfills and produces useful organic fertiliser. This is an example of environmentally friendly waste management.<br>(c) Collecting methane gas from landfills to generate electricity. / Producing biodegradable plastics."
+                    },
+                    { 
+                        question: "<strong>4. </strong>(a) Identify the hydrophilic and hydrophobic parts of a detergent molecule.<br>(b) Explain why detergent is more effective at removing greasy stains than water alone.<br>(c) State one additive in detergent and its function.",
+                        answer: "(a) The hydrophilic part is the ionic head (e.g., -SO₃⁻Na⁺). The hydrophobic part is the long hydrocarbon tail.<br>(b) The hydrophobic tail of the detergent molecule dissolves in the greasy stain, while the hydrophilic head dissolves in water. The action of agitation breaks the grease into smaller droplets surrounded by detergent molecules (forming an emulsion), allowing it to be washed away by water.<br>(c) Biological enzyme: To remove protein-based stains like blood. / Bleaching agent: To convert stains into colourless substances."
+                    },
+                    { 
+                        question: "<strong>5. </strong>Modern sunscreens often contain zinc oxide (ZnO) nanoparticles.<br>(a) What is a nanoparticle?<br>(b) Explain why the use of ZnO nanoparticles is more effective in sunscreen compared to regular ZnO powder.<br>(c) State one other application of nanotechnology in daily life.",
+                        answer: "(a) A particle with a size between 1 and 100 nanometres.<br>(b) Nanoparticles have a very large total surface area to volume ratio (TSA/V). This makes them more reactive and more effective at absorbing or reflecting harmful UV radiation. They also do not leave a white residue on the skin.<br>(c) Water-repellent textiles. / Self-cleaning glass. / Drug delivery systems in medicine."
+                    }
+                ]
+            }
+        };
+
+        let currentLanguage = 'ms';
+
+        // --- Icon Initialization ---
+        lucide.createIcons();
+
+        // --- Navigation Logic ---
+        const navNota = document.getElementById('nav-nota');
+        const navKuiz = document.getElementById('nav-kuiz');
+        const navStruktur = document.getElementById('nav-struktur');
+        const notaSection = document.getElementById('nota-section');
+        const kuizSection = document.getElementById('kuiz-section');
+        const strukturSection = document.getElementById('struktur-section');
+
+        function showSection(section) {
+            notaSection.classList.remove('active');
+            kuizSection.classList.remove('active');
+            strukturSection.classList.remove('active');
+            navNota.classList.remove('active');
+            navKuiz.classList.remove('active');
+            navStruktur.classList.remove('active');
+
+            if (section === 'nota') {
+                notaSection.classList.add('active');
+                navNota.classList.add('active');
+            } else if (section === 'kuiz') {
+                kuizSection.classList.add('active');
+                navKuiz.classList.add('active');
+            } else if (section === 'struktur') {
+                strukturSection.classList.add('active');
+                navStruktur.classList.add('active');
+            }
+        }
+
+        navNota.addEventListener('click', () => showSection('nota'));
+        navKuiz.addEventListener('click', () => showSection('kuiz'));
+        navStruktur.addEventListener('click', () => showSection('struktur'));
+
+        // --- Language Toggle Logic ---
+        const langToggleBtn = document.getElementById('lang-toggle-btn');
+        langToggleBtn.addEventListener('click', () => {
+            currentLanguage = currentLanguage === 'ms' ? 'en' : 'ms';
+            updateContent();
+        });
+
+        function updateContent() {
+            // Update toggle button text
+            langToggleBtn.textContent = currentLanguage === 'ms' ? 'EN' : 'BM';
+            document.documentElement.lang = currentLanguage;
+
+            // Update all elements with data-key attribute
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.dataset.key;
+                if (translations[currentLanguage][key]) {
+                    if (key.includes('Content')) {
+                        element.innerHTML = translations[currentLanguage][key];
+                    } else {
+                        element.textContent = translations[currentLanguage][key];
+                    }
+                }
+            });
+            populateStruktur();
+        }
+
+        // --- Structured Questions Logic ---
+        const strukturContainer = document.getElementById('struktur-container');
+        
+        function populateStruktur() {
+            strukturContainer.innerHTML = '';
+            const questions = translations[currentLanguage].strukturQuestions;
+            const btnShowText = translations[currentLanguage].strukturBtnShow;
+            const btnHideText = translations[currentLanguage].strukturBtnHide;
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.classList.add('border', 'border-green-200', 'rounded-xl', 'p-4');
+                questionDiv.innerHTML = `
+                    <div class="question-text text-gray-800">${q.question}</div>
+                    <button class="toggle-answer-btn mt-4 px-4 py-2 bg-yellow-400 text-green-900 font-semibold rounded-lg hover:bg-yellow-500 transition-colors">${btnShowText}</button>
+                    <div class="answer-text hidden mt-4 p-4 bg-green-50 rounded-lg text-gray-700">${q.answer}</div>
+                `;
+                strukturContainer.appendChild(questionDiv);
+            });
+        }
+
+        strukturContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('toggle-answer-btn')) {
+                const btn = e.target;
+                const answerDiv = btn.nextElementSibling;
+                const isHidden = answerDiv.classList.toggle('hidden');
+                btn.textContent = isHidden ? translations[currentLanguage].strukturBtnShow : translations[currentLanguage].strukturBtnHide;
+            }
+        });
+        
+        // --- Quiz Logic ---
+        const kuizContainer = document.getElementById('kuiz-container');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const quizBox = document.getElementById('quiz-box');
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const resultBox = document.getElementById('result-box');
+        const scoreText = document.getElementById('score-text');
+        const scoreMessage = document.getElementById('score-message');
+        const retryQuizBtn = document.getElementById('retry-quiz-btn');
+
+        let shuffledQuestions, currentQuestionIndex;
+        let score = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        startQuizBtn.addEventListener('click', startQuiz);
+        retryQuizBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            score = 0;
+            currentQuestionIndex = 0;
+            const currentQuestions = translations[currentLanguage].quizQuestions;
+            shuffledQuestions = shuffleArray([...currentQuestions]);
+            
+            kuizContainer.classList.add('hidden');
+            resultBox.classList.add('hidden');
+            quizBox.classList.remove('hidden');
+
+            displayNextQuestion();
+        }
+
+        function displayNextQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length) {
+                const currentQuestion = shuffledQuestions[currentQuestionIndex];
+                const questionLabel = translations[currentLanguage].questionLabel;
+                questionCounter.textContent = `${questionLabel} ${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
+                questionText.textContent = currentQuestion.question;
+
+                optionsContainer.innerHTML = '';
+                const shuffledOptions = shuffleArray([...currentQuestion.options]);
+                
+                shuffledOptions.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.classList.add('p-4', 'rounded-lg', 'border-2', 'border-green-300', 'text-left', 'hover:bg-yellow-100', 'transition-colors', 'duration-200');
+                    button.addEventListener('click', () => selectAnswer(button, option, currentQuestion.answer));
+                    optionsContainer.appendChild(button);
+                });
+            } else {
+                showResult();
+            }
+        }
+        
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.querySelectorAll('button');
+            allOptions.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('bg-green-200', 'border-green-600');
+                } else if (btn.textContent === selectedOption) {
+                    btn.classList.add('bg-red-200', 'border-red-600');
+                }
+            });
+
+            if (selectedOption === correctAnswer) {
+                score++;
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayNextQuestion();
+            }, 1200);
+        }
+
+        function showResult() {
+            quizBox.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+            
+            const percentage = Math.round((score / shuffledQuestions.length) * 100);
+            scoreText.textContent = `${score} / ${shuffledQuestions.length}`;
+            
+            const messages = translations[currentLanguage].scoreMessages;
+            let message = "";
+            if (percentage >= 80) {
+                message = messages.excellent;
+            } else if (percentage >= 60) {
+                message = messages.good;
+            } else if (percentage >= 40) {
+                message = messages.average;
+            } else {
+                message = messages.poor;
+            }
+            scoreMessage.textContent = message;
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('nota');
+            updateContent(); // Load initial language content
+        });
+
+    </script>
+</body>
+</html>
+
+
